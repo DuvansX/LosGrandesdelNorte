@@ -1,0 +1,584 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #fff8e7 50%, #ffffff 100%);
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Decorative elements */
+        .gold-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFD700;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-150px) translateX(100px); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgb(255, 255, 255);
+            backdrop-filter: blur(10px);
+            padding: 10px 10%;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #fff09c, #FFA500);
+            transition: width 0.4s;
+        }
+
+        .nav-links a:hover {
+            color: #FFA500;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* style.css */
+
+/* ... (código anterior) ... */
+
+        /* Hero Section with Carousel */
+        /* Hero Section with Carousel */
+        /* Hero Section with Carousel */
+        /* Hero Section with Carousel */
+        /* Hero Section with Carousel */
+        .hero {
+            /* ¡CORRECCIÓN #1! Eliminar el margen que causa el espacio blanco */
+            margin-top: 0; 
+            height: 90vh; /* Se mantiene la altura de la sección */
+            width: 100%; 
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 248, 231, 0.5) 100%);
+        }
+        /* AJUSTAR .carousel-container */
+        .carousel-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            /* ¡CORRECCIÓN #2! ASEGÚRATE DE QUE NO HAYA padding-top AQUÍ. */
+        }
+        
+
+.carousel-slides {
+    display: flex; /* Coloca todos los slides uno al lado del otro */
+    width: 400%; /* 100% * 4 slides */
+    height: 100%;
+    transition: transform 1s ease-in-out; /* Permite la animación fluida */
+}
+
+.carousel-slide {
+    min-width: 25%; /* Cada slide ocupa exactamente 1/4 (100%/4) del carrusel-slides */
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+       /* style.css - Hero Section */
+
+/* REEMPLAZAR O ELIMINAR TODAS las reglas .slide-image-1, .slide-image-2, etc. */
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+    /* Quitamos todas las reglas de background-image aquí */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilo para el contenedor de la imagen */
+.slide-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* NUEVA REGLA: Estilo para la etiqueta <img> dentro del slide */
+.slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* CLAVE: Hace que la imagen cubra todo el espacio sin deformarse. */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    z-index: 1; /* Coloca la imagen en el fondo */
+}
+
+/* Overlay (para que el texto se vea bien) */
+.slide-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Usamos un degradado más oscuro para mejor contraste del texto blanco */
+    background: radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: 5; /* Queda sobre la imagen */
+}
+/* ... (el resto de estilos como .slide-content, h1, p, etc., se mantienen) ... */
+        /* FIN DEL BLOQUE MODIFICADO */
+
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+        }
+
+        .slide-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1.5rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.7); /* Sombra más fuerte */
+            line-height: 1.2;
+        }
+
+        .slide-content p {
+            font-size: 2rem;
+            color: white;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); /* Sombra más fuerte */
+            margin-bottom: 2rem;
+        }
+
+/* ... (resto del código sin modificar) ... */
+
+        .music-icons-hero {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-circle:hover {
+            transform: translateY(-15px) rotate(360deg);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        .cta-button {
+            background: white;
+            color: #FFA500;
+            padding: 20px 60px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: 3px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+            background: #FFD700;
+            color: white;
+        }
+
+        /* Sections */
+        /* Secciones tienen padding por defecto */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 120px 5%; /* Relleno a los lados para el contenido */
+        }
+
+        /* EXCEPCIÓN: Quitar el padding a los lados solo en la sección de inicio */
+        /* EXCEPCIÓN: Quitar el padding horizontal en la sección de inicio (#inicio) */
+        #inicio {
+            padding-left: 0;
+            padding-right: 0;
+            /* Mantenemos el padding vertical en 0, ya que el contenido se mueve con padding-top en .carousel-container */
+            padding-top: 0; 
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* About Section */
+        #nosotros {
+            background: white;
+            border-top: 5px solid #FFD700;
+            border-bottom: 5px solid #FFD700;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #2c2c2c;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            margin-bottom: 2rem;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 500px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.3), transparent 30%);
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Music Section */
+        #musica {
+            background: linear-gradient(135deg, #fff8e7 0%, #ffffff 100%);
+        }
+
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .album-card {
+            background: white;
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.5s;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .album-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 25px 60px rgba(255, 215, 0, 0.4);
+            border-color: #FFA500;
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .album-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FFA500;
+            margin-bottom: 0.5rem;
+        }
+
+        .album-year {
+            color: #888;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .album-description {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Gallery */
+        #galeria {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 350px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.5);
+        }
+
+        .gallery-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        /* Contact */
+        #contacto {
+            background: linear-gradient(135deg, #fff8e7 0%, #ffffff 100%);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border: 3px solid #FFD700;
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #fff8e7, #ffffff);
+            border-radius: 20px;
+            border: 2px solid #FFD700;
+            transition: all 0.4s;
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .contact-item:hover h3,
+        .contact-item:hover p {
+            color: white;
+        }
+
+        .contact-item:hover .contact-icon i {
+            stroke: white;
+        }
+
+        .contact-icon {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #FFA500;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .contact-item p {
+            color: #2c2c2c;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 5rem 5% 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            background: #2c2c2c;
+            transform: translateY(-10px) rotate(360deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon:hover i {
+            stroke: white;
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2rem; }
+            .slide-content h1 { font-size: 3rem; }
+            .slide-content p { font-size: 1.3rem; }
+            .section-title { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .music-icons-hero { gap: 1.5rem; }
+            .icon-circle { width: 70px; height: 70px; }
+        }

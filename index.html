@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Grandes del Norte | Oficial</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        
+        :root {
+             --gold-gradient: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --Bold-gradient: linear-gradient(45deg, #1a1207, #c0c0c0, #bf953f, #b99f65, #424242);
+            --gold-solid: #C5A059;
+
+            --white: #ffffff;
+            /* ... (otras variables se mantienen) ... */
+            --bg-image-url: url('fondo.jpg'); /* Reemplaza con la ruta correcta */
+            --bg-color: #fdfdfd; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #222;
+            overflow-x: hidden;
+            
+            /* ✅ 3. APLICAR EL FONDO COMPLETO */
+            background-image: var(--bg-image-url);
+            background-color: var(--bg-color); /* Color de respaldo */
+            background-attachment: fixed; /* Opcional: El fondo no se mueve con el scroll (efecto parallax) */
+            background-size: cover; /* Asegura que la imagen cubra todo el cuerpo */
+            background-repeat: no-repeat;
+            background-position: center center;
+        }
+        
+        /* ... (El resto de estilos se mantiene) ... */
+
+        h1, h2, h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            text-transform: uppercase;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* --- HEADER DINÁMICO --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            padding: 20px 40px; /* Header alto al inicio (invisible) */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s ease all;
+        }
+
+        header.scrolled {
+            /* Header sólido y más compacto al hacer scroll */
+            background: rgba(255, 255, 255, 0.98);
+            padding: 10px 50px; /* Se encoge */
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- CONTENEDOR LOGO (Imagen vs. Texto) --- */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            height: 70px; /* Altura fija para el contenedor */
+        }
+        
+        /* 1. ESTILO DEL LOGO IMAGEN */
+        .logo-img {
+            max-height: 150px; /* Tamaño del logo cuando es visible */
+            width: 150px;
+            transition: opacity 0.3s, transform 0.3s;
+            filter: brightness(0) invert(1); /* Blanco sobre hero oscuro */
+        }
+        
+        /* Oculta la imagen cuando se hace scroll */
+        header.scrolled .logo-img {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            position: absolute; /* Para que el texto tome su lugar sin problemas */
+        }
+
+        /* 2. ESTILO DEL LOGO TEXTO (El que aparece al hacer scroll) */
+        .logo-text {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            letter-spacing: 2px;
+            /* Inicialmente invisible */
+            opacity: 0; 
+            transform: scale(0.8);
+            transition: opacity 0.3s, transform 0.3s;
+            position: absolute;
+        }
+        
+        /* Muestra el texto cuando se hace scroll */
+        header.scrolled .logo-text {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav ul {
+            display: flex; list-style: none; gap: 40px; 
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff; /* Blanco al inicio */
+            font-weight: 500; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #fcf6ba; 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        header.scrolled nav a {
+            color: #333; /* Oscuro al hacer scroll */
+        }
+
+        header.scrolled nav a:hover {
+            color: var(--gold-solid);
+            text-shadow: none;
+        }
+
+        /* Menú Móvil */
+        .menu-toggle {
+            display: none; font-size: 1.5rem; cursor: pointer; color: #fff; transition: 0.3s;
+        }
+        header.scrolled .menu-toggle { color: #333; }
+
+
+        /* --- HERO SECTION (AUMENTADO PARA SEPARAR HEADER) --- */
+        .hero {
+            height: 110vh; /* Aumentamos la altura para forzar un poco de scroll */
+            width: 100%;
+            background: url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* El resto de estilos se mantienen igual por ser la configuración "Premium" */
+        
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%); }
+        .hero-frame {
+            position: relative; z-index: 2; text-align: center;
+            border: 2px solid rgba(255,255,255,0.3); padding: 60px 40px; backdrop-filter: blur(3px);
+            max-width: 800px; animation: fadeInScale 1.5s ease-out;
+            border-radius: 5px;
+        }
+        .hero-frame::after { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 1px solid var(--gold-solid); pointer-events: none; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; color: #fff; margin-bottom: 10px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; color: #ddd; letter-spacing: 4px; margin-bottom: 30px; text-transform: uppercase; }
+        .btn-gold {
+            padding: 15px 40px; background: var(--gold-gradient); color: #000; border: none;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: transform 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 100% 80%, 90% 100%, 0 100%, 0 20%);
+        }
+        .btn-gold:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(191, 149, 63, 0.6); }
+
+        .section-padding { padding: 80px 5%; }
+        .title-container { text-align: center; margin-bottom: 80px; }
+        .title-container h2 { font-size: 3rem; display: inline-block; background: var(--Bold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .title-container h2::after { content: '♦'; display: block; text-align: center; font-size: 1.5rem; color: #b38728; -webkit-text-fill-color: #b38728; margin-top: 5px; }
+        .tittle-container { text-align: center; margin-bottom: 80px; }
+        .tittle-container h2 { font-size: 3rem; display: inline-block; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tittle-container h2::after { content: '♦'; display: block; text-align: center; font-size: 1.5rem; color: #b38728; -webkit-text-fill-color: #b38728; margin-top: 5px; }
+
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .card { background: #fff; padding: 40px; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: 0.4s; border-top: 3px solid #b38728; }
+        .card:hover {  border-top: 3px solid #b38728; box-shadow: 0 20px 40px rgba(179, 135, 40, 0.2); }
+        .card-icon { font-size: 3rem; margin-bottom: 20px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #333; }
+        .card p { color: #666; line-height: 1.6; }
+
+        .parallax-sep { height: 400px; background: fixed url('https://images.unsplash.com/photo-1530023367847-a683933f4172?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); background-size: cover; display: flex; align-items: center; justify-content: center; position: relative; }
+        .parallax-sep::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+        .parallax-text { position: relative; z-index: 2; color: #fff; font-size: 2.5rem; text-align: center; font-family: 'Cinzel Decorative', cursive; border: 1px solid var(--gold-solid); padding: 20px 60px; background: rgba(0,0,0,0.4); }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 250px); gap: 10px; }
+        .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: 100%; }
+        .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); filter: grayscale(100%); }
+        .g-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+
+        .contact-section { background: #111; color: #fff; }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h3 { font-size: 2rem; color: #fff; margin-bottom: 20px; }
+        .form-group input, .form-group textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; padding: 15px 0; color: #fff; font-family: 'Montserrat', sans-serif; transition: 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-bottom: 1px solid #b38728; }
+        
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            header.scrolled { padding: 15px 20px; }
+            .menu-toggle { display: block; }
+            nav ul {
+                display: none; flex-direction: column; position: absolute; top: 85px; left: 0; width: 100%;
+                background: rgba(255,255,255,0.98); padding: 30px 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            nav ul.active { display: flex; }
+            nav a { color: #333; display: block; padding: 15px; border-bottom: 1px solid #eee; }
+            .logo-text { font-size: 1.2rem; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <a href="#inicio" class="logo-container">
+            <img src="logo.png" alt="Logo Los Grandes del Norte" class="logo-img">
+            
+            <div class="logo-text">LOS GRANDES <span class="gold-text">DEL NORTE</span></div>
+        </a>
+        
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        
+        <nav>
+            <ul id="navLinks">
+                <li><a href="#inicio">INICIO</a></li>
+                <li><a href="#historia">HISTORIA</a></li>
+                <li><a href="#experiencia">SERVICIOS</a></li>
+                <li><a href="#galeria">GALERÍA</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-frame">
+            <p>La Excelencia Norteña</p>
+            <h1>LOS GRANDES<br><span class="gold-text">DEL NORTE</span></h1>
+            <button class="btn-gold" onclick="window.location.href='#contacto'">Contrataciones</button>
+        </div>
+    </section>
+
+    <section id="historia" class="section-padding">
+        <div class="title-container">
+            <h2>Nuestra Esencia</h2>
+            <p style="margin-top:20px; color: #000000; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1rem; line-height: 1.8;">
+                Donde la tradición se encuentra con la sofisticación. No somos solo un grupo musical, somos la banda sonora de los momentos más importantes de tu vida, interpretada con la elegancia que tu evento merece.
+            </p>
+        </div>
+    </section>
+
+    <section id="experiencia" class="section-padding" style="background: #f8f8f8;">
+        <div class="container">
+            <div class="title-container"><h2>Servicios Elite</h2></div>
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fas fa-crown card-icon"></i>
+                    <h3>Eventos Premium</h3>
+                    <p>Especialistas en bodas de alto perfil y eventos corporativos donde la etiqueta y la buena música son obligatorias.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-music card-icon"></i>
+                    <h3>Repertorio Selecto</h3>
+                    <p>Curaduría musical exclusiva. Desde los boleros norteños clásicos hasta los corridos más finos y respetuosos.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-star card-icon"></i>
+                    <h3>Estética Impecable</h3>
+                    <p>Nuestra presentación visual es prioridad. Uniformes de gala, instrumentos brillantes y presencia escénica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-sep">
+        <div class="parallax-text">"El norte nunca sonó tan elegante"</div>
+    </div>
+
+    <section id="galeria" class="section-padding">
+        <div class="title-container">
+            <h2>Momentos Inolvidables</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="g-item"><img src="img/slide-1.jpeg" alt="Banda en vivo"></div>
+            <div class="g-item"><img src="img/Integrante1.jpeg" alt="Acordeón"></div>
+            <div class="g-item"><img src="img/Integrante3.jpeg" alt="Evento"></div>
+            <div class="g-item"><img src="img/Integrante7.jpeg" alt="Detalle"></div>
+            <div class="g-item"><img src="img/WhatsApp Image 2025-11-30 at 4.03.55 PM.jpeg" alt="Auditorio"></div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-padding contact-section">
+        <div class="tittle-container"><h2>Contacto Exclusivo</h2></div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Reserva tu Fecha</h3>
+                <p style="color: #999; margin-bottom: 40px;">Nuestra agenda es limitada. Contáctanos para verificar disponibilidad en tu fecha y asegurar la mejor música para tu evento.</p>
+                <div style="margin-top: 30px; font-size: 1.1rem;">
+                    <p style="margin-bottom: 15px;"><i class="fas fa-phone-alt gold-text" style="margin-right:15px"></i> +57 (312) 320-2493</p>
+                    <p><i class="fas fa-envelope gold-text" style="margin-right:15px"></i> losgrandesdelnorteoficial@gmail.com</p>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group"><input type="text" placeholder="Nombre Completo" required></div>
+                <div class="form-group"><input type="email" placeholder="Correo Electrónico" required></div>
+                <div class="form-group"><input type="text" placeholder="Teléfono / WhatsApp" required></div>
+                <div class="form-group"><textarea rows="4" placeholder="Detalles del Evento (Fecha, Lugar)"></textarea></div>
+                <button type="submit" class="btn-gold" style="width: 100%; border:none;">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('navbar');
+            // La clase 'scrolled' se añade tan pronto como el usuario se mueve
+            header.classList.toggle('scrolled', window.scrollY > 1); 
+        });
+    </script>
+</body>
+</html>
